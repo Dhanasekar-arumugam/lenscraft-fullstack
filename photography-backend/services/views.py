@@ -154,12 +154,13 @@ class ServicepackageDetail(generics.RetrieveUpdateDestroyAPIView):
 # PHOTOGRAPHERS LIST + CREATE
 # ==========================================
 
+# ==========================================
+# PHOTOGRAPHERS LIST + CREATE
+# ==========================================
+
 class PhotographerList(generics.ListCreateAPIView):
 
-    queryset = Photographer.objects.all().order_by("id")
-
     serializer_class = PhotographerSerializer
-
     permission_classes = [AdminWritePermission]
 
     parser_classes = [
@@ -168,6 +169,49 @@ class PhotographerList(generics.ListCreateAPIView):
         JSONParser,
     ]
 
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.is_authenticated and user.is_staff:
+            return Photographer.objects.all().order_by("id")
+
+        return Photographer.objects.filter(
+            active=True
+        ).order_by("id")
+
+
+# ==========================================
+# PHOTOGRAPHER DETAIL
+# ==========================================
+
+class PhotographerDetail(
+    generics.RetrieveUpdateDestroyAPIView
+):
+
+    serializer_class = PhotographerSerializer
+    permission_classes = [AdminWritePermission]
+
+    parser_classes = [
+        MultiPartParser,
+        FormParser,
+        JSONParser,
+    ]
+
+    http_method_names = [
+        "get",
+        "patch",
+        "delete",
+        "head",
+        "options",
+    ]
+
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.is_authenticated and user.is_staff:
+            return Photographer.objects.all()
+
+        return Photographer.objects.filter(active=True)
 
 # ==========================================
 # PHOTOGRAPHER DETAIL
