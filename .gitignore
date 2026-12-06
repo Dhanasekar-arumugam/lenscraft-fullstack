@@ -73,3 +73,7 @@ desktop.ini
 # Debug logs
 login-errors.txt
 *.log
+# AWS deployment backups
+lenscraft-backend*.zip
+media-backup-*.zip
+/lenscraft-deploy/
