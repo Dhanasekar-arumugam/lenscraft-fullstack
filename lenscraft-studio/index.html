@@ -1,1 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0b0b0b"/><meta name="description" content="Lenscraft Studio — cinematic wedding, portrait and editorial photography."/><title>Lenscraft Studio | Photography</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta
+      name="description"
+      content="Lenscraft Studio — cinematic wedding, portrait and editorial photography."
+    />
+    <title>Lenscraft Studio | Photography</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GitHub Pages SPA redirect handler -->
+    <script>
+      (function () {
+        var search = window.location.search;
+
+        if (search.startsWith("?/")) {
+          var decoded = search
+            .slice(2)
+            .split("&")
+            .map(function (part) {
+              return part.replace(/~and~/g, "&");
+            });
+
+          var path = decoded[0] || "";
+          var query = decoded.slice(1).join("&");
+
+          var newUrl =
+            window.location.pathname.slice(0, -1) +
+            "/" +
+            path +
+            (query ? "?" + query : "") +
+            window.location.hash;
+
+          window.history.replaceState(null, null, newUrl);
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+
+<script>
+  (function () {
+    var search = window.location.search;
+
+    if (search.startsWith("?/")) {
+      var decoded = search
+        .slice(2)
+        .split("&")
+        .map(function (part) {
+          return part.replace(/~and~/g, "&");
+        });
+
+      var path = decoded[0] || "";
+      var query = decoded.slice(1).join("&");
+
+      var newUrl =
+        window.location.pathname.slice(0, -1) +
+        "/" +
+        path +
+        (query ? "?" + query : "") +
+        window.location.hash;
+
+      window.history.replaceState(null, null, newUrl);
+    }
+  })();
+</script>
+
+</html>
